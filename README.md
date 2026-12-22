@@ -15,8 +15,8 @@ Le projet Java et son Dockerfile proviennent du dépôt fourni dans le sujet : [
 | Serveur Jenkins | Installé et accessible sur `http://127.0.0.1:8080` avec authentification |
 | Pipeline Jenkins Windows | **SUCCESS**, job `TP30-Pipeline-CI-CD`, build **#2**, quatre étapes réussies |
 | Image et conteneur Docker | Image `lachgar/pos` construite ; `test-pos` actif sur **8585 → 8282** |
-| ngrok | CLI installée ; compte et authtoken utilisateur nécessaires |
-| Webhook GitHub | En attente du compte ngrok et du tunnel |
+| ngrok | Tunnel HTTPS actif vers Jenkins sur le port 8080 |
+| Webhook GitHub | Événement push livré avec **HTTP 200**, build automatique **#3 SUCCESS** |
 
 Le QCM est réservé à l'étudiant. Aucune réponse n'a été fournie ou soumise.
 
@@ -96,19 +96,32 @@ L'image de base est exactement l'image officielle `eclipse-temurin:17-jre`, mani
 
 Les 84 plugins et dépendances Jenkins installés sont répertoriés dans [la liste des versions](docs/logs/jenkins-plugins.txt).
 
-## 5. ngrok et webhook GitHub
+## 5. ngrok et webhook GitHub : test complet réussi
 
-La CLI ngrok est installée. La suite nécessite un compte ngrok personnel et un authtoken configuré localement. Le token et les mots de passe ne doivent jamais être ajoutés au dépôt ni apparaître dans les captures.
+La CLI ngrok est authentifiée avec le compte personnel de l'étudiant. Son authtoken est conservé uniquement dans une configuration locale privée, hors du dépôt.
 
-Une fois le compte configuré :
+Le tunnel HTTPS redirige vers Jenkins sur `http://localhost:8080`. Le webhook du dépôt est actif, utilise `application/json`, valide TLS et écoute uniquement l'événement `push`. Son Payload URL se termine par `/github-webhook/`. L'URL publiée de Jenkins a également été configurée.
 
-1. Vérifier que Jenkins est accessible sur le port 8080.
-2. Lancer `ngrok http 8080`.
-3. Dans **GitHub → Settings → Webhooks**, ajouter l'URL HTTPS obtenue suivie de `/github-webhook/`.
-4. Choisir `application/json`, uniquement l'événement `push`, puis activer le webhook.
-5. Renseigner l'URL publiée de Jenkins dans la configuration du plugin si ce champ est disponible.
-6. Effectuer la modification de texte prévue dans le contrôleur : `Hello from New Test :)`, puis commit et push.
-7. Contrôler la livraison du webhook et le nouveau build Jenkins déclenché automatiquement.
+![Livraison du webhook via ngrok](docs/images/ngrok-webhook-200.png)
 
-**Cette partie attend le compte ngrok de l'étudiant. Aucun déclenchement automatique n'est encore revendiqué.**
+**Figure 7 — Trafic réel reçu par ngrok.** Les appels `POST /github-webhook/` correspondant au ping initial puis au push ont reçu `200 OK`.
 
+Pour le test demandé dans le sujet, le contrôleur a été modifié pour retourner `Hello from New Test :)`. Le commit `cee024b3669a84a36431f60efe78ad207184f14c` a ensuite été poussé sur la branche `main`.
+
+![Démarrage automatique par GitHub](docs/images/webhook-build-start.png)
+
+**Figure 8 — Début de la console du build #3.** Jenkins indique `Started by GitHub push by hamza-rafik`. Ce build a été déclenché automatiquement par le webhook.
+
+![Réussite du build automatique](docs/images/webhook-build-success.png)
+
+**Figure 9 — Fin de la même exécution #3.** Le pipeline remplace le conteneur, déploie la nouvelle image et termine avec `Finished: SUCCESS`.
+
+![Nouvelle réponse après le push](docs/images/application-after-webhook.png)
+
+**Figure 10 — Résultat réel du déploiement automatique.** L'application sur `http://localhost:8585/` répond avec `Hello from New Test :)` et le statut HTTP 200.
+
+Les preuves sont disponibles dans [les livraisons GitHub](docs/logs/github-webhook-deliveries.json), [les informations du build automatique](docs/logs/jenkins-webhook-build.json), [sa console complète](docs/logs/jenkins-webhook-success.txt) et [le contrôle HTTP final](docs/logs/http-after-webhook.txt).
+
+La chaîne complète est vérifiée : **push GitHub → webhook HTTP 200 → tunnel ngrok → Jenkins → Maven et tests → image Docker → conteneur mis à jour**.
+
+Pour reproduire cette étape, démarrer Jenkins et le moteur Docker, authentifier ngrok localement puis lancer `ngrok http 8080`. Configurer l'URL HTTPS obtenue suivie de `/github-webhook/` dans les webhooks du dépôt, avec `application/json`, uniquement `push` et Active. Garder Jenkins et ngrok démarrés pendant les tests ; si l'URL du tunnel change, mettre à jour le webhook.
