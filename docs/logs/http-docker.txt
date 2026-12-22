@@ -1,0 +1,12 @@
+URL: http://localhost:8585/
+HTTP: 200
+Body: Hello from spring boot application :)
+
+URL: http://localhost:8585/user
+HTTP: 200
+Body: Users
+
+URL: http://localhost:8585/presentation
+HTTP: 200
+Body: presentation
+

@@ -1,0 +1,77 @@
+Ce job a été lancé par du code legacy. Pas d'information sur les causes
+Exécution en tant que SYSTEM
+En cours de construction dans le répertoire de travail C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP30-validation-Maven
+[TP30-validation-Maven] $ cmd /c call C:\Users\bee-n\AppData\Local\Temp\jenkins16098071486969319481.bat
+
+C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\work\jenkins-home\workspace\TP30-validation-Maven>call "C:\Users\bee-n\tools\apache-maven-3.9.16\bin\mvn.cmd" -f "C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\pom.xml" clean install 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.example:Point-of-sale >----------------------
+[INFO] Building Point-of-sale 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ Point-of-sale ---
+[INFO] Deleting C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Point-of-sale ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ Point-of-sale ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 2 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Point-of-sale ---
+[INFO] skip non existing resourceDirectory C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ Point-of-sale ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ Point-of-sale ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.Point.of.sale.PointOfSaleApplicationTests
+15:10:02.387 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.Point.of.sale.PointOfSaleApplicationTests]: PointOfSaleApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:10:02.654 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.Point.of.sale.PointOfSaleApplication for test class com.example.Point.of.sale.PointOfSaleApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.1)
+
+2026-12-22T15:10:03.748Z  INFO 17656 --- [           main] c.e.P.o.s.PointOfSaleApplicationTests    : Starting PointOfSaleApplicationTests using Java 17.0.21.1 with PID 17656 (started by Youssef in C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA)
+2026-12-22T15:10:03.748Z  INFO 17656 --- [           main] c.e.P.o.s.PointOfSaleApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-12-22T15:10:07.193Z  INFO 17656 --- [           main] c.e.P.o.s.PointOfSaleApplicationTests    : Started PointOfSaleApplicationTests in 4.051 seconds (process running for 6.278)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.546 s -- in com.example.Point.of.sale.PointOfSaleApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ Point-of-sale ---
+[INFO] Building jar: C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\target\Point-of-sale-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.1:repackage (repackage) @ Point-of-sale ---
+[INFO] Replacing main artifact C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\target\Point-of-sale-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\target\Point-of-sale-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- install:3.1.1:install (default-install) @ Point-of-sale ---
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\pom.xml to C:\Users\bee-n\.m2\repository\com\example\Point-of-sale\0.0.1-SNAPSHOT\Point-of-sale-0.0.1-SNAPSHOT.pom
+[INFO] Installing C:\Users\bee-n\Documents\Codex\2026-12-22\3afak-3nndi-wahed-lab-bit-ngado\outputs\TP30-source\POV-JAVA\target\Point-of-sale-0.0.1-SNAPSHOT.jar to C:\Users\bee-n\.m2\repository\com\example\Point-of-sale\0.0.1-SNAPSHOT\Point-of-sale-0.0.1-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  23.769 s
+[INFO] Finished at: 2026-12-22T15:10:12Z
+[INFO] ------------------------------------------------------------------------
+Finished: SUCCESS

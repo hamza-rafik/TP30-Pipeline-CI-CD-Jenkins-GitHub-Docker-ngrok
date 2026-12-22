@@ -34,6 +34,11 @@ pipeline {
         stage('Run') {
             steps {
                 script {
+                    bat '''@echo off
+docker container inspect test-pos >nul 2>&1
+if errorlevel 1 exit /b 0
+docker rm -f test-pos
+'''
                     bat 'docker run --name test-pos -d -p 8585:8282 lachgar/pos'
                 }
             }
